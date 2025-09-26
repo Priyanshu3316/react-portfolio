@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
+@import "var.scss";
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+}
+
+body {
+  background-color: #001a29 !important;
+  color: $white-color !important;
+  font-family: "IBM Plex Serif" ,  "Urbanist"  , 'Inter', 'Poppins-serif', 'Open Sans', sans-serif !important;
+  font-weight: 300 !important;
+  letter-spacing: 1px !important;
+  
+}
+
+// html{
+
+//   font-size: 80%;
+// }
+
+.dropShadow {
+  filter: drop-shadow(0 0 1rem $active-color);
+}
+.card {
+  filter: drop-shadow(0 0 .5rem #fbcfe8);
+}
+.filterShadow{
+  filter: drop-shadow(0 0 .5rem #b83a1a);
+
+}
+.minH{
+  min-height: 100vh !important;
+}
+
+.pinkColor{
+  color: $pink-color !important;
+  color: $green-color !important;
+}
+
+.bg-skillIcon {
+  color: $bg-skillIcon;
+}
+
+.activeColor{
+  color: $active-color !important;
+}
+
+.bgactiveColor{
+  background-color: $active-color;
+}
+.bgMainBlue{
+  background-color: $main-blue;
+}
+.cursor-pointer{
+  cursor: pointer;
+}
+
+.icons-center{
+  margin: 0 auto !important;
+}
+
+.CommonBtn {
+  position: relative;
+  // display: block;
+  // width: 100%;
+  // max-width: max-content;
+  border: 1px solid  $white-color !important;
+  color:  $white-color !important;
+  overflow: hidden;
+  z-index: 10;
+  border-radius: 0.5rem;
+  // padding: 0.75rem 1.5rem;
+  padding: .5rem;
+  background-color: transparent;
+  text-decoration: none;
+  position: relative;
+  transition: all 0.3s linear;
+  cursor: pointer;
+
+
+  .wrappers {
+    z-index: 2; // content on top
+
+    .shine-text {
+      color:  $white-color;
+      font-weight: bold;
+
+
+    }
+
+    .btn-hack {
+      pointer-events: none;
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      border-radius: inherit;
+      padding: 2px;
+
+      // Required to mask out only the border
+      -webkit-mask: linear-gradient( $white-color 0 0) content-box, linear-gradient( $white-color 0 0) padding-box;
+      -webkit-mask-composite: destination-out;
+      mask-composite: exclude;
+
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -50%;
+        width: 500%;
+        height: 500%;
+        top: -200%;
+        left: -200%;
+        background: conic-gradient(from 90deg, transparent 45%, white 50%, transparent 55%);
+        z-index: 1;
+        border-radius: inherit;
+        animation: rotate-border 3s linear infinite;
+      }
+
+
+    }
+  }
+
+  // 👇 HOVER STATE: Change border + rotating glow color
+  &:hover {
+    border-color: $lowActive-color !important; // Change outer border 
+    // padding: .5rem .7rem;
+    transform: scale(1.04); // Slight zoom-in
+    transform: translateY(-10% ); 
+ background: linear-gradient(126deg, $lowActive-color 5%, rgb(0, 0, 0) 40%, $lowActive-color 100%);
+
+ 
+.btn-hack::after {
+background: conic-gradient(from 90deg, transparent 45%, $lowActive-color 50%, transparent 55%); // Change rotating glow color
+    }
+
+    // color: #00ffee !important; // Optional: Change text color
+  }
+}
+
+
+// Rotates the glowing conic border
+@keyframes rotate-border {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+.selectedRed {
+
+
+   border-color: $red-color !important; // Change outer border 
+    // padding: .5rem .7rem;
+    transform: scale(1.04); // Slight zoom-in
+    // transform: translateY(-10% ); 
+ background: linear-gradient(126deg, $red-color 5%, rgb(0, 0, 0) 40%, $red-color 100%);
+ 
+ 
+ 
+}
+.selectedGreen{
+  
+  border-color: $green-color !important; // Change outer border 
+   // padding: .5rem .7rem;
+   transform: scale(1.04); // Slight zoom-in
+   // transform: translateY(-10% ); 
+  background: linear-gradient(126deg, $green-color 5%, rgb(0, 0, 0) 40%, $green-color 100%);
+
+}
+
+
+  /*****?  Start  Scrollbar  Section  *****/
+/*todo width  */
+::-webkit-scrollbar{
+    width: .6rem;
+  
+}
+
+/*todo track  */
+::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+/*todo handle */
+::-webkit-scrollbar-thumb{
+    background: $active-color;
+    border-radius: 50px;
+    // transition: all  1.5s ease-in-out !important ;
+  }
+  
+  /*todo Handle on hover  */
+  ::-webkit-scrollbar-thumb:hover{
+    background: $green-color;
+  
+}
+    /*****!  End Scrollbar Section  *****/
